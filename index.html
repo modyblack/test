@@ -1,585 +1,556 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>تحدّي الاستمرار</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رسالة ليكي 🤍</title>
+    <!-- خطوط عربية دافئة وأنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              cairo: ["Cairo", "sans-serif"],
+              amiri: ["Amiri", "serif"],
+            },
+            colors: {
+              plum: {
+                950: "#120d18",
+                900: "#1c1426",
+                800: "#291d38",
+              },
+              blush: {
+                100: "#fff1f2",
+                200: "#fecdd3",
+                300: "#fda4af",
+                400: "#fb7185",
+              },
+              amber: {
+                warm: "#fde68a",
+                soft: "#fcd34d",
+              },
+            },
+            animation: {
+              "breathe-glow": "breatheGlow 4s ease-in-out infinite",
+              "float-slow": "floatSlow 7s ease-in-out infinite",
+              twinkle: "twinkle 4s ease-in-out infinite",
+            },
+            keyframes: {
+              breatheGlow: {
+                "0%, 100%": {
+                  transform: "scale(1)",
+                  boxShadow: "0 0 25px rgba(253, 164, 175, 0.25)",
+                },
+                "50%": {
+                  transform: "scale(1.04)",
+                  boxShadow: "0 0 40px rgba(253, 230, 138, 0.4)",
+                },
+              },
+              floatSlow: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-8px)" },
+              },
+              twinkle: {
+                "0%, 100%": { opacity: 0.15, transform: "scale(0.8)" },
+                "50%": { opacity: 0.75, transform: "scale(1.15)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
     <style>
-      :root {
-        --site-primary: #d98e9a;
-        --site-on-primary: #25131b;
-        --site-secondary: #34283f;
-        --site-on-secondary: #fff4f5;
-        --site-background: #171522;
-        --site-on-background: #fff5f4;
-        --site-font-body: "Segoe UI", Tahoma, Arial, sans-serif;
-        --site-font-heading: "Segoe UI", Tahoma, Arial, sans-serif;
-        --site-heading-scale: 1;
-        --site-spacing-scale: 1;
-        --site-radius-scale: 1;
-        --site-decoration-opacity: 1;
-        color-scheme: light dark;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
       body {
-        margin: 0;
-        min-height: 100%;
+        font-family: "Cairo", sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #281b36 0%,
+          #160f21 55%,
+          #0e0914 100%
+        );
+        color: #fdf2f4;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
       }
-      body {
-        font-family: var(--site-font-body);
-        background: var(--site-background);
-        color: var(--site-on-background);
+
+      /* تأثير الورقة الدافئة / الزجاج الناعم */
+      .letter-paper {
+        background: linear-gradient(
+          145deg,
+          rgba(41, 29, 56, 0.65),
+          rgba(24, 16, 34, 0.75)
+        );
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(253, 164, 175, 0.16);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
       }
-      #app {
-        min-height: 100vh;
-        width: 100%;
-        border-radius: 0;
-        overflow: hidden;
-        position: relative;
-        background:
-          radial-gradient(ellipse at 18% 12%, #453044 0%, transparent 42%),
-          radial-gradient(ellipse at 88% 82%, #2d3149 0%, transparent 38%),
-          var(--site-background);
+
+      .comfort-card {
+        background: rgba(41, 29, 56, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(253, 230, 138, 0.12);
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .decor {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
+
+      .comfort-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(253, 164, 175, 0.35);
+        background: rgba(52, 37, 71, 0.65);
+        box-shadow: 0 12px 30px rgba(253, 164, 175, 0.08);
+      }
+
+      /* جزيئات الضوء والنجوم الخفيفة */
+      .light-particle {
+        position: fixed;
+        border-radius: 50%;
         pointer-events: none;
-        opacity: var(--site-decoration-opacity);
+        z-index: 0;
       }
-      .spark {
-        position: absolute;
-        color: #f3c6c9;
-        opacity: 0.3;
-        animation: float 7s ease-in-out infinite;
-      }
-      .spark:nth-child(1) {
-        top: 12%;
-        right: 9%;
-        font-size: 25px;
-      }
-      .spark:nth-child(2) {
-        top: 23%;
-        left: 11%;
-        font-size: 17px;
-        animation-delay: -2s;
-      }
-      .spark:nth-child(3) {
-        bottom: 15%;
-        right: 14%;
-        font-size: 21px;
-        animation-delay: -4s;
-      }
-      .spark:nth-child(4) {
-        bottom: 22%;
-        left: 8%;
-        font-size: 13px;
-        animation-delay: -1s;
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0);
+
+      /* القلوب الطائرة عند الضغط */
+      @keyframes riseHeart {
+        0% {
+          opacity: 1;
+          transform: translateY(0) scale(0.7) rotate(0deg);
         }
         50% {
-          transform: translateY(-13px) rotate(12deg);
+          opacity: 0.9;
+          transform: translateY(-80px) scale(1.1) rotate(10deg);
         }
-      }
-      .topbar {
-        max-width: 1050px;
-        margin: auto;
-        padding: 22px 24px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        position: relative;
-        z-index: 1;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #ffe0e2;
-        font-weight: 700;
-        letter-spacing: 0.2px;
-      }
-      .brand-mark {
-        width: 35px;
-        height: 35px;
-        display: grid;
-        place-items: center;
-        border: 1px solid #d98e9a88;
-        border-radius: 50%;
-        background: #d98e9a1a;
-      }
-      .music-btn {
-        border: 1px solid #ffffff24;
-        color: #fff2f1;
-        background: #ffffff0b;
-        border-radius: 999px;
-        padding: 10px 15px;
-        font: inherit;
-        cursor: pointer;
-        transition: 0.2s;
-      }
-      .music-btn:hover {
-        background: #ffffff16;
-        transform: translateY(-1px);
-      }
-      main {
-        min-height: calc(100vh - 82px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px 18px 56px;
-        position: relative;
-        z-index: 1;
-      }
-      .panel {
-        width: min(100%, 650px);
-        text-align: center;
-        padding: clamp(26px, 5vw, 48px);
-        border: 1px solid #ffffff19;
-        border-radius: calc(30px * var(--site-radius-scale));
-        background: linear-gradient(145deg, #ffffff0c, #ffffff04);
-        box-shadow: 0 25px 90px #08071155;
-        backdrop-filter: blur(10px);
-      }
-      .eyebrow {
-        color: #eab1b8;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1.2px;
-        margin-bottom: 17px;
-      }
-      h1 {
-        font-family: var(--site-font-heading);
-        font-size: calc(clamp(32px, 5vw, 47px) * var(--site-heading-scale));
-        line-height: 1.35;
-        margin: 0 0 16px;
-        font-weight: 800;
-        letter-spacing: -0.8px;
-      }
-      .lead {
-        max-width: 470px;
-        margin: 0 auto;
-        color: #d9d1dc;
-        font-size: 16px;
-        line-height: 1.95;
-      }
-      .progress-wrap {
-        margin: 30px auto 27px;
-        max-width: 410px;
-      }
-      .progress-meta {
-        display: flex;
-        justify-content: space-between;
-        color: #c6bacb;
-        font-size: 12px;
-        margin-bottom: 10px;
-      }
-      .track {
-        height: 5px;
-        background: #ffffff16;
-        border-radius: 99px;
-        overflow: hidden;
-      }
-      .fill {
-        height: 100%;
-        width: 0%;
-        border-radius: 99px;
-        background: linear-gradient(90deg, #bd7b91, #f3c5bd);
-        transition: width 0.5s ease;
-      }
-      .challenge-area {
-        min-height: 142px;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 20px;
-        background: #0d0c171f;
-        border: 1px solid #ffffff0b;
-        overflow: hidden;
-        padding: 18px;
-      }
-      .question {
-        font-size: clamp(19px, 3vw, 24px);
-        font-weight: 700;
-        line-height: 1.65;
-        max-width: 440px;
-        transition: opacity 0.2s;
-      }
-      .subquestion {
-        color: #bdb1c5;
-        font-size: 14px;
-        line-height: 1.8;
-        margin-top: 8px;
-      }
-      .action-zone {
-        height: 78px;
-        position: relative;
-        margin: 16px auto 5px;
-        max-width: 440px;
-      }
-      .go-btn {
-        position: absolute;
-        top: 10px;
-        right: 50%;
-        transform: translateX(50%);
-        min-width: 175px;
-        border: 0;
-        border-radius: 999px;
-        padding: 14px 25px;
-        background: var(--site-primary);
-        color: var(--site-on-primary);
-        font: inherit;
-        font-weight: 800;
-        cursor: pointer;
-        box-shadow: 0 8px 28px #d98e9a33;
-        transition:
-          top 0.25s ease,
-          right 0.25s ease,
-          left 0.25s ease,
-          transform 0.2s,
-          box-shadow 0.2s;
-        white-space: nowrap;
-      }
-      .go-btn:hover {
-        box-shadow: 0 10px 35px #d98e9a55;
-      }
-      .go-btn:focus-visible,
-      .music-btn:focus-visible,
-      .restart:focus-visible {
-        outline: 3px solid #ffe0e2;
-        outline-offset: 4px;
-      }
-      .hint {
-        min-height: 22px;
-        color: #a99dad;
-        font-size: 12px;
-      }
-      .footer-note {
-        margin-top: 27px;
-        color: #9e92a7;
-        font-size: 12px;
-        line-height: 1.8;
-      }
-      .final-heart {
-        font-size: 39px;
-        margin: 2px 0 16px;
-        animation: heartbeat 1.8s ease-in-out infinite;
-      }
-      @keyframes heartbeat {
-        0%,
         100% {
-          transform: scale(1);
-        }
-        14% {
-          transform: scale(1.12);
-        }
-        28% {
-          transform: scale(1);
-        }
-        42% {
-          transform: scale(1.08);
+          opacity: 0;
+          transform: translateY(-180px) scale(0.9) rotate(-10deg);
         }
       }
-      .final-message {
-        color: #f1e2e6;
-        font-size: 16px;
-        line-height: 2.1;
-        white-space: pre-line;
+
+      .floating-heart {
+        position: fixed;
+        pointer-events: none;
+        z-index: 60;
+        animation: riseHeart 2.4s ease-out forwards;
       }
-      .restart {
-        margin-top: 22px;
-        border: 1px solid #ffffff30;
-        color: #f7e7eb;
-        background: #ffffff0a;
-        border-radius: 999px;
-        padding: 12px 20px;
-        font: inherit;
-        cursor: pointer;
+
+      /* انتقال ناعم بين شاشة الترحيب والرسالة */
+      .fade-out {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.98);
       }
-      [hidden] {
-        display: none !important;
-      }
-      @media (max-width: 520px) {
-        .topbar {
-          padding: 16px;
-        }
-        .brand {
-          font-size: 13px;
-        }
-        .music-btn {
-          font-size: 12px;
-          padding: 9px 12px;
-        }
-        main {
-          padding: 12px 13px 35px;
-        }
-        .panel {
-          padding: 27px 18px;
-          border-radius: 22px;
-        }
-        .challenge-area {
-          min-height: 150px;
-        }
-        .lead {
-          font-size: 14px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
+
+      .fade-in {
+        opacity: 1;
+        transform: translateY(0);
       }
     </style>
   </head>
-  <body>
-    <div id="app">
-      <div class="decor" aria-hidden="true">
-        <span class="spark">✦</span><span class="spark">✧</span
-        ><span class="spark">♡</span><span class="spark">✦</span>
-      </div>
+  <body
+    class="min-h-screen relative selection:bg-blush-300/30 selection:text-blush-100"
+  >
+    <!-- خلفية جزيئات الضوء الدافئة -->
+    <div id="particles-container" aria-hidden="true"></div>
 
-      <!-- عنصر الصوت الجديد برابط الأغنية -->
-      <audio
-        id="bgMusic"
-        src="https://files.catbox.moe/5kxyt0.mp3"
-        loop
-        preload="auto"
-      ></audio>
-
-      <header class="topbar">
-        <div class="brand">
-          <span class="brand-mark">♡</span><span>مساحة صغيرة ليك</span>
-        </div>
-        <button
-          class="music-btn"
-          id="musicToggle"
-          type="button"
-          aria-pressed="false"
-        >
-          ♫ شغّل الأجواء الهادية
-        </button>
-      </header>
-      <main>
-        <section class="panel" aria-live="polite">
-          <div id="intro">
-            <div class="eyebrow">A LITTLE CHALLENGE FOR YOU</div>
-            <h1>تحدّي الاستمرار</h1>
-            <p class="lead">
-              مش كل حاجة حلوة بتيجي بسهولة… ساعات محتاجين ناخد خطوة صغيرة،
-              وبعدها خطوة كمان. مستعد تشوف هتوصل لفين؟
-            </p>
-          </div>
-          <div class="progress-wrap" aria-label="تقدم التحدي">
-            <div class="progress-meta">
-              <span id="stepLabel">أول خطوة</span
-              ><span id="stepCount">0 / 8</span>
-            </div>
-            <div class="track"><div class="fill" id="progressFill"></div></div>
-          </div>
-          <div class="challenge-area" id="challengeArea">
-            <div>
-              <div class="question" id="question">جاهز تبدأ؟</div>
-              <div class="subquestion" id="subquestion">
-                مفيش سباق… خدها خطوة بخطوة.
-              </div>
-            </div>
-          </div>
-          <div class="action-zone" id="actionZone">
-            <button class="go-btn" id="continueBtn" type="button">
-              يلا نبدأ ✨
-            </button>
-          </div>
-          <div class="hint" id="hint">خليك معايا للآخر 😉</div>
-          <div id="ending" hidden>
-            <div class="final-heart">♡</div>
-            <h1 style="font-size: calc(29px * var(--site-heading-scale))">
-              وصلت للنهاية… ودي مش النهاية
-            </h1>
-            <p class="final-message">
-              عايزك تفتكر إنك مش مطالب تبقى قوي طول الوقت، ولا إنك تعرف كل
-              الإجابات من دلوقتي. كفاية إنك بتحاول، وإنك كل مرة بتقوم فيها
-              وتكمّل بتثبت لنفسك إن لسه جواك أمل. خد نفس عميق، وافتخر بنفسك على
-              كل خطوة—even لو كانت صغيرة. الأيام الصعبة مش كل الحكاية، ولسه
-              قدّامك لحظات حلوة تستاهل تستناها. خليك حنين على نفسك… وكمّل على
-              مهلك. ❤️
-            </p>
-            <button class="restart" id="restartBtn" type="button">
-              أعيد التجربة من الأول ↻
-            </button>
-          </div>
-          <div class="footer-note" id="footerNote">
-            خد وقتك… المهم إنك تدي لنفسك فرصة.
-          </div>
-        </section>
-      </main>
+    <!-- زر الصوت الهادئ العائم في الزاوية العلوية (صامت افتراضياً) -->
+    <div class="fixed top-4 left-4 z-50">
+      <button
+        id="music-btn"
+        onclick="toggleSoftPiano()"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-plum-800/75 hover:bg-plum-800 backdrop-blur-md border border-blush-300/20 text-blush-200 text-xs sm:text-sm transition-all shadow-lg active:scale-95"
+        title="تشغيل لحن هادي في الخلفية"
+      >
+        <span id="music-icon">🔇</span>
+        <span id="music-text">لحن هادي</span>
+      </button>
     </div>
+
+    <!-- =================================================================
+         1. شاشة الترحيب الهادئة (قبل فتح الرسالة)
+         ================================================================= -->
+    <section
+      id="welcome-screen"
+      class="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center transition-all duration-1000"
+    >
+      <div class="max-w-md w-full space-y-8">
+        <!-- أيقونة ظرف دافئة -->
+        <div
+          class="mx-auto w-20 h-20 rounded-full bg-gradient-to-tr from-blush-300/15 to-amber-warm/15 border border-blush-300/30 flex items-center justify-center text-4xl animate-float-slow shadow-inner"
+        >
+          💌
+        </div>
+
+        <div class="space-y-3">
+          <p
+            class="text-xs sm:text-sm tracking-widest text-blush-300/80 uppercase"
+          >
+            كل ما تبقي زعلانه وحاسه انك لوحدك افتحي دي
+          </p>
+          <h1
+            class="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-amber-warm via-blush-200 to-blush-300 leading-snug"
+          >
+            الي توتي (شهود)
+          </h1>
+          <p
+            class="text-sm sm:text-base text-blush-100/75 leading-relaxed pt-1"
+          >
+            لو حاسة إن الدنيا زحمة أو قلبك موجوع وبتعيطي في سكات.. افتحي الرسالة
+            دي، الكلام ده مكتوب عشانك.
+          </p>
+        </div>
+
+        <div class="pt-2">
+          <button
+            onclick="openLetter()"
+            class="px-9 py-3.5 rounded-full bg-gradient-to-l from-blush-300 to-amber-warm text-plum-950 font-bold text-base sm:text-lg animate-breathe-glow hover:brightness-105 transition-all active:scale-95"
+          >
+            افتحي الرسالة 🤍
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. المحتوى الرئيسي (الخطاب + كروت الطبطبة + الختام)
+         ================================================================= -->
+    <main
+      id="letter-content"
+      class="hidden opacity-0 translate-y-4 transition-all duration-1000 relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-16 pb-24 space-y-14"
+    >
+      <!-- قسم الخطاب الشخصي الدافئ -->
+      <article
+        class="letter-paper rounded-3xl p-7 sm:p-11 space-y-6 relative overflow-hidden"
+      >
+        <!-- لمسة ضوء ناعمة في زاوية الورقة -->
+        <div
+          class="absolute -top-16 -right-16 w-40 h-40 bg-blush-300/10 rounded-full blur-2xl pointer-events-none"
+        ></div>
+        <div
+          class="absolute -bottom-16 -left-16 w-40 h-40 bg-amber-warm/10 rounded-full blur-2xl pointer-events-none"
+        ></div>
+
+        <div
+          class="flex items-center justify-between border-b border-blush-300/15 pb-4"
+        >
+          <!-- تقدر تكتب اسمها أو دلعها هنا -->
+          <span class="font-amiri text-xl sm:text-2xl text-amber-warm"></span>
+            اجمل واقوي بنوته في الكون يا وحش الكون
+          </span>
+          <span class="text-xl">🕯️</span>
+        </div>
+
+        <div
+          class="space-y-5 text-blush-100/95 text-base sm:text-lg leading-[2.1] font-normal"
+        >
+          <p>
+            عارفة إنك ساعات كتير بتقفلي على نفسك باب أوضتك، وتقعدي تعيطي لوحدك
+            من غير ما تحكي لحد، وبتشيلي جواكي كلام وتعب أكبر من طاقتك بكتير.
+          </p>
+
+          <p class="text-amber-warm/95 font-semibold">
+            عادي تعيطي.. عادي تتعبي.. ومش لازم تبقي قوية طول الوقت.
+          </p>
+
+          <p>
+            مش مطلوب منك تضحكي غصب عنك عشان تطمني اللي حواليكي، ولا لازم تبيني
+            إنك كويسة وإنتي من جواكي بتتوجعي. إنتي إنسانة، ومن حق قلبك يرتاح
+            ويفضفض حتى لو بالدموع.
+          </p>
+
+          <p>
+            عايزك بس تبقي متأكدة من حاجة واحدة:
+            <span class="text-blush-300 font-semibold"
+              >مش لازم تشيلي كل حاجة لوحدك</span
+            >. أنا جنبك، وسامعك حتى لو متكلمتيش، وحاسس بيكي حتى في عز سكوتك.
+            وجودك في الدنيا دي نعمة كبيرة، وقلبك الطيب ده يستاهل كل الراحة
+            والأمان اللي في الدنيا.
+          </p>
+
+          <p class="text-blush-200/90 italic font-amiri text-xl pt-1">
+            "هتهون يا جميلة.. وكل حاجة تقيلة على قلبك دلوقتي بكرة هتعدي وهتبقى
+            مجرد ذكرى."
+          </p>
+        </div>
+      </article>
+
+      <!-- قسم كروت الطبطبة التفاعلية -->
+      <section class="space-y-6">
+        <div class="text-center space-y-1.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-amber-warm">
+           كلامي ليكي  🤍
+          </h2>
+          <p class="text-xs sm:text-sm text-blush-200/70">
+            اضغطي على أي كارت قريب  حاسه انك هترتاحي فيه في كلام ليكي فيه
+          </p>
+        </div>
+
+        <div class="space-y-3.5" id="cards-container">
+          <!-- يتم توليد الكروت أو عرضها بسلاسة -->
+        </div>
+      </section>
+
+      <!-- قسم الختام والتفاعل الدافئ -->
+      <footer class="letter-paper rounded-3xl p-7 sm:p-9 text-center space-y-6">
+        <div class="space-y-2">
+          <p class="text-base sm:text-lg text-blush-100/90 leading-relaxed">
+            لو الدموع لسه في عينك أو محتاجة حد يسمعك من غير أي كلام كتير.. أنا
+            هنا ومستنيكي في أي وقت.
+          </p>
+          <!-- تقدر تغير الاسم/التوقيع هنا -->
+          <p class="font-amiri text-xl text-amber-warm pt-2">
+            — دايماً جنبك،
+            <span
+              id="sender-name"
+              class="underline decoration-blush-300/40 underline-offset-4"
+              >اللي بيحبك وبيخاف عليكي</span
+            >
+          </p>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2"
+        >
+          <!-- زر طبطبة يطلق قلوب دافئة -->
+          <button
+            onclick="sendWarmHug(event)"
+            class="w-full sm:w-auto px-7 py-3 rounded-full bg-gradient-to-l from-blush-400/90 to-blush-300 text-plum-950 font-bold text-sm sm:text-base shadow-lg shadow-blush-400/20 hover:brightness-105 transition-all active:scale-95"
+          >
+           دوس هنا بسرعه ومن غير تفكير 🫂🤍
+          </button>
+        </div>
+
+        <p
+          id="hug-feedback"
+          class="text-xs sm:text-sm text-amber-warm/90 h-5 transition-opacity duration-300 opacity-0"
+        >
+         بجد بشكر ربنا علي اليوم الي عرفني عليكي فيه بجد ببقي مبسوط او وانا بكلمك وبسمعك وانا بصعدك برغي وبطرقتي وانت بجد علي قلبي زيالعسل مش عايزك تحسي في يوم انك هم او تقل الاهم بجد انا جنبك وموجود ومعاكي مش هسيبك وسامعك وهرخم عليكي وهزهق في عشتلك وقاعد علي قلبك 🤍
+        </p>
+      </footer>
+    </main>
+
     <script>
-      (() => {
-        const steps = [
-          {
-            q: "جاهز تبدأ؟",
-            s: "مفيش سباق… خدها خطوة بخطوة.",
-            b: "يلا نبدأ ✨",
-            h: "خليك معايا للآخر 😉",
-          },
-          {
-            q: "أول سؤال… لسه عندك فضول تعرف النهاية؟",
-            s: "كل خطوة صغيرة بتفرق، حتى لو مش حاسس.",
-            b: "أيوه، مكمل",
-            h: "حلو… بس الزرار مش هيسهّلها قوي 😄",
-          },
-          {
-            q: "طب متأكد؟ ممكن تكون الرسالة تستاهل.",
-            s: "التغيير مش لازم يبقى كبير علشان يبقى مهم.",
-            b: "متأكد جدًا",
-            h: "خطوة كمان، إنت قدّها.",
-          },
-          {
-            q: "لسه مكمل رغم إن الطريق بيتغيّر؟",
-            s: "مش لازم تعرف كل الطريق… يكفي تعرف خطوتك الجاية.",
-            b: "لسه مكمل 💪",
-            h: "قربنا… أو يمكن لأ 👀",
-          },
-          {
-            q: "طيب لو أخدت وقت أطول من اللي متوقعه؟",
-            s: "التأخير مش معناه الفشل، والراحة مش معناها الاستسلام.",
-            b: "هاخد وقتي",
-            h: "الإجابة دي لوحدها تستاهل تصفيقة.",
-          },
-          {
-            q: "متأكد إنك عايز توصل للنهاية؟",
-            s: "آخر كام خطوة… خليك فاكر إنك بدأت بإرادتك.",
-            b: "متأكد متأكد",
-            h: "واضح إنك مش سهل تستسلم!",
-          },
-          {
-            q: "لسه فاضل شوية… هتكمّل؟",
-            s: "افتكر إنك وصلت لهنا خطوة ورا خطوة.",
-            b: "طبعًا هكمّل",
-            h: "الرسالة قربت توصل ❤️",
-          },
-          {
-            q: "آخر سؤال قبل الرسالة… جاهز؟",
-            s: "المرة دي الزرار مش هيهرب… وعد 🤍",
-            b: "افتح الرسالة",
-            h: "خد نفس… دي لحظتك.",
-          },
-        ];
+      /* =====================================================================
+           1. محتوى كروت الطبطبة (تقدر تعدل أو تزود أي كلام من قلبك هنا)
+           ===================================================================== */
+      const comfortCardsData = [
+        {
+          icon: "🌧️",
+          title: "لو حاسة إن الدنيا تقيلة عليكي",
+          message:
+            "سيبي كل حاجة دلوقتي وما تفكريش في بكرة. إنتي عملتي اللي عليكي وزيادة، وربنا شايف تعبك ومش هيضيعه أبداً. خدي نفس عميق وريحي قلبك شوية، مفيش حاجة تستاهل دموعك الغالية دي.",
+        },
+        {
+          icon: "🥺",
+          title: "لو بتعيطي ومش عارفة السبب",
+          message:
+            "ساعات القلب بيتملي كلام ومواقف متراكمة، والدموع بتكون طريقته الوحيدة عشان يرتاح. عيطي براحتك خالص، ده مش ضعف، ده قلبك بينضف نفسه من الزعل عشان يرجع ينور تاني.",
+        },
+        {
+          icon: "🫂",
+          title: "لو حاسة إنك لوحدك",
+          message:
+            "إنتي عمرك ما كنتي لوحدك ولا هتكوني. في حد بيفكر فيكي وبيدعيلك من قلبه إن ربنا يجبر خاطرك ويفرحك. لو الدنيا كلها ضاقت بيكي، مكاني جنبك محفوظ ومش هيتغير.",
+        },
+        {
+          icon: "🌙",
+          title: "لو شايلة هم بكرة وخايفة",
+          message:
+            "بكرة ده بتاع ربنا، وربنا أحن عليكي من أي حد في الدنيا. زي ما عديتي أيام صعبة قبل كده وكنتي فاكرة إنها مش هتخلص، الأيام دي كمان هتعدي وهتضحكي على كل الخوف ده.",
+        },
+        {
+          icon: "🌸",
+          title: "لو زعلانة من نفسك أو حاسة بتقصير",
+          message:
+            "بلاش تقسي على نفسك أوي كده.. إنتي جميلة وطيبة ونقية، وبتحاولي طول الوقت تسعدي اللي حواليكي. طبطبي على نفسك زي ما بتطبطبي على أغلى حد عندك، إنتي تستاهلي كل الحب.",
+        },
+      ];
+
+      /* =====================================================================
+           2. بناء كروت الطبطبة التفاعلية (تفتح وتقفل بنعومة)
+           ===================================================================== */
+      function renderComfortCards() {
+        const container = document.getElementById("cards-container");
+        container.innerHTML = comfortCardsData
+          .map(
+            (card, index) => `
+                <div class="comfort-card rounded-2xl overflow-hidden cursor-pointer" onclick="toggleCard(${index})">
+                    <div class="p-5 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <span class="text-2xl shrink-0">${card.icon}</span>
+                            <h3 class="font-bold text-base sm:text-lg text-blush-100">${card.title}</h3>
+                        </div>
+                        <span id="arrow-${index}" class="text-blush-300/80 text-sm transition-transform duration-300">▼</span>
+                    </div>
+                    <div id="content-${index}" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out px-5">
+                        <p class="pb-5 pt-1 text-sm sm:text-base text-blush-100/90 leading-loose border-t border-blush-300/10">
+                            ${card.message}
+                        </p>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      function toggleCard(index) {
+        const content = document.getElementById(`content-${index}`);
+        const arrow = document.getElementById(`arrow-${index}`);
+        const isOpen =
+          content.style.maxHeight && content.style.maxHeight !== "0px";
+
+        if (isOpen) {
+          content.style.maxHeight = "0px";
+          arrow.style.transform = "rotate(0deg)";
+        } else {
+          content.style.maxHeight = content.scrollHeight + 30 + "px";
+          arrow.style.transform = "rotate(180deg)";
+        }
+      }
+
+      /* =====================================================================
+           3. الانتقال الناعم من شاشة الترحيب إلى الرسالة
+           ===================================================================== */
+      function openLetter() {
+        const welcome = document.getElementById("welcome-screen");
+        const content = document.getElementById("letter-content");
+
+        welcome.classList.add("fade-out");
+        setTimeout(() => {
+          welcome.classList.add("hidden");
+          content.classList.remove("hidden");
+          // تفعيل حركة الظهور التدريجي
+          requestAnimationFrame(() => {
+            content.classList.remove("opacity-0", "translate-y-4");
+            content.classList.add("fade-in");
+          });
+        }, 700);
+      }
+
+      /* =====================================================================
+           4. إطلاق قلوب دافئة طائرة عند الضغط على زر الطبطبة
+           ===================================================================== */
+      function sendWarmHug(event) {
+        const hearts = ["🤍", "🫂", "✨", "🌸", "💛"];
+        const rect = event.target.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top;
+
+        for (let i = 0; i < 10; i++) {
+          const heart = document.createElement("span");
+          heart.className = "floating-heart text-xl sm:text-2xl";
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+          const offsetX = (Math.random() - 0.5) * 140;
+          heart.style.left = `${centerX + offsetX}px`;
+          heart.style.top = `${centerY - 10}px`;
+          heart.style.animationDelay = `${Math.random() * 0.4}s`;
+
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 2600);
+        }
+
+        const feedback = document.getElementById("hug-feedback");
+        feedback.classList.remove("opacity-0");
+      }
+
+      /* =====================================================================
+           5. جزيئات الضوء الدافئة في الخلفية
+           ===================================================================== */
+      function createLightParticles() {
+        const container = document.getElementById("particles-container");
+        const colors = ["#fde68a", "#fda4af", "#fff1f2"];
+        for (let i = 0; i < 38; i++) {
+          const dot = document.createElement("div");
+          dot.className = "light-particle animate-twinkle";
+          const size = Math.random() * 3 + 1.5;
+          dot.style.width = `${size}px`;
+          dot.style.height = `${size}px`;
+          dot.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          dot.style.top = `${Math.random() * 100}%`;
+          dot.style.left = `${Math.random() * 100}%`;
+          dot.style.animationDelay = `${Math.random() * 5}s`;
+          dot.style.boxShadow = `0 0 ${size * 2}px ${dot.style.backgroundColor}`;
+          container.appendChild(dot);
+        }
+      }
+
+      /* =====================================================================
+           6. لحن بيانو / باد هادئ جداً (Web Audio API بدون ملفات خارجية)
+           ===================================================================== */
+      let audioCtx = null;
+      let isMusicPlaying = false;
+      let melodyInterval = null;
+
+      function toggleSoftPiano() {
+        const icon = document.getElementById("music-icon");
+        const text = document.getElementById("music-text");
+
+        if (isMusicPlaying) {
+          isMusicPlaying = false;
+          clearInterval(melodyInterval);
+          icon.textContent = "🔇";
+          text.textContent = "لحن هادي";
+        } else {
+          isMusicPlaying = true;
+          icon.textContent = "🎶";
+          text.textContent = "شغال بهدوء";
+          startSoftMelody();
+        }
+      }
+
+      function playGentleNote(freq) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        // نغمة ناعمة جداً بتتلاشى بهدوء زي البيانو الهادي
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.035, now + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 4);
+      }
+
+      function startSoftMelody() {
+        // نغمات هادئة متناغمة (C4, E4, G4, B4, D5, A4)
+        const notes = [261.63, 329.63, 392.0, 493.88, 587.33, 440.0];
         let step = 0;
-        const audio = document.getElementById("bgMusic");
-        let audioOn = false;
 
-        const $ = (id) => document.getElementById(id);
-        const btn = $("continueBtn");
+        playGentleNote(notes[0]);
+        melodyInterval = setInterval(() => {
+          if (!isMusicPlaying) return;
+          step = (step + 1) % notes.length;
+          playGentleNote(notes[step]);
+        }, 2400);
+      }
 
-        function placeButton() {
-          const zone = $("actionZone");
-          const maxX = Math.max(0, zone.clientWidth - btn.offsetWidth);
-          const x = Math.random() * maxX;
-          btn.style.right = "auto";
-          btn.style.left = `${x}px`;
-          btn.style.transform = "none";
-          btn.style.top = `${Math.round(Math.random() * 35 + 4)}px`;
-        }
-
-        function resetButton() {
-          btn.style.left = "auto";
-          btn.style.right = "50%";
-          btn.style.top = "10px";
-          btn.style.transform = "translateX(50%)";
-        }
-
-        function render() {
-          const data = steps[step];
-          $("question").textContent = data.q;
-          $("subquestion").textContent = data.s;
-          btn.textContent = data.b;
-          $("hint").textContent = data.h;
-          $("stepCount").textContent = `${step} / ${steps.length}`;
-          $("stepLabel").textContent =
-            step === 0
-              ? "أول خطوة"
-              : step === steps.length
-                ? "وصلت للنهاية"
-                : "ماشي كويس";
-          $("progressFill").style.width = `${(step / steps.length) * 100}%`;
-          if (step > 0 && step < steps.length) placeButton();
-          else resetButton();
-        }
-
-        btn.addEventListener("click", () => {
-          step++;
-          if (step >= steps.length) {
-            $("intro").hidden = true;
-            $("challengeArea").hidden = true;
-            $("actionZone").hidden = true;
-            $("hint").hidden = true;
-            $("ending").hidden = false;
-            $("footerNote").hidden = true;
-            $("stepCount").textContent = `${steps.length} / ${steps.length}`;
-            $("stepLabel").textContent = "وصلت للنهاية";
-            $("progressFill").style.width = "100%";
-            return;
-          }
-          render();
-        });
-
-        $("restartBtn").addEventListener("click", () => {
-          step = 0;
-          $("intro").hidden = false;
-          $("challengeArea").hidden = false;
-          $("actionZone").hidden = false;
-          $("hint").hidden = false;
-          $("ending").hidden = true;
-          $("footerNote").hidden = false;
-          render();
-        });
-
-        function startAudio() {
-          audio
-            .play()
-            .then(() => {
-              audioOn = true;
-              $("musicToggle").textContent = "♫ أوقف الأجواء الهادية";
-              $("musicToggle").setAttribute("aria-pressed", "true");
-            })
-            .catch((e) => {
-              console.error(e);
-            });
-        }
-
-        function stopAudio() {
-          audio.pause();
-          audioOn = false;
-          $("musicToggle").textContent = "♫ شغّل الأجواء الهادية";
-          $("musicToggle").setAttribute("aria-pressed", "false");
-        }
-
-        $("musicToggle").addEventListener("click", () => {
-          if (audioOn) stopAudio();
-          else startAudio();
-        });
-
-        window.addEventListener("resize", () => {
-          if (step > 0 && step < steps.length && !$("actionZone").hidden)
-            placeButton();
-        });
-        render();
-      })();
+      window.onload = function () {
+        createLightParticles();
+        renderComfortCards();
+      };
     </script>
   </body>
 </html>
